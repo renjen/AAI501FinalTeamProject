@@ -67,7 +67,7 @@ def find_data_dir():
 
 
 def _feature_names(data_dir):
-    """Read feature names and make duplicates unique (the raw file has some)."""
+    """Read feature names, making duplicates unique (the raw file has some)."""
     names = pd.read_csv(
         data_dir / "features.txt", sep=r"\s+", header=None
     )[1].tolist()

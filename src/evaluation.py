@@ -19,7 +19,7 @@ N_SPLITS = 5
 
 
 def group_cv():
-    """Return the subject-grouped cross-validation splitter used project-wide."""
+    """Return the subject-grouped CV splitter used across the project."""
     return GroupKFold(n_splits=N_SPLITS)
 
 
