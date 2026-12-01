@@ -54,6 +54,9 @@ through scikit-learn (Pedregosa et al., 2011) and PyTorch (Paszke et al.,
 holds out whole people, feature selection is repeated inside each
 cross-validation fold so it cannot see validation data, and results are
 reported in terms of cost (features, sensors, training time) as well as
-accuracy. The dataset comes from adults aged 19 to 48 wearing the phone at
+accuracy. We do not aim to beat the best published accuracy on this
+dataset. Instead, we measure the trade-off between accuracy and practical
+deployment, and we compare our results with published work in the
+Discussion. The dataset comes from adults aged 19 to 48 wearing the phone at
 the waist, so our conclusions do not automatically extend to older adults
 or to phones carried in a pocket or hand.

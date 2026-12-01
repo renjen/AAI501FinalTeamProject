@@ -44,6 +44,10 @@ review and recent developments. *Philosophical Transactions of the Royal
 Society A, 374*(2065), Article 20150202.
 https://doi.org/10.1098/rsta.2015.0202
 
+Kang, H., Lv, T., Yang, C., & Wang, W. (2024). Multihead-Res-SE residual
+network with attention for human activity recognition. *Electronics,
+13*(17), Article 3407. https://doi.org/10.3390/electronics13173407
+
 Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in
 data mining: Formulation, detection, and avoidance. *ACM Transactions on
 Knowledge Discovery from Data, 6*(4), Article 15.
@@ -53,6 +57,12 @@ Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu,
 T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree.
 In *Advances in Neural Information Processing Systems 30* (pp. 3146–3154).
 Curran Associates.
+
+Kholifah, N., Ahmed, S. E., Yılmaz, E., & Aydın, D. (2026). Interpretable
+feature selection for smartphone-based human activity recognition using
+sparse PLS-DA and multinomial logistic regression: A UCI-HAR benchmark
+study. *Computers, 15*(10), Article 698.
+https://doi.org/10.3390/computers15100698
 
 Kingma, D. P., & Ba, J. (2015). Adam: A method for stochastic optimization.
 In *Proceedings of the 3rd International Conference on Learning
@@ -99,3 +109,13 @@ sensor-based activity recognition: A survey. *Pattern Recognition Letters,
 Ward, J. H., Jr. (1963). Hierarchical grouping to optimize an objective
 function. *Journal of the American Statistical Association, 58*(301),
 236–244. https://doi.org/10.1080/01621459.1963.10500845
+
+Wu, Q., Chu, S., Li, K., & Wang, L. (2026). DMSCNet: A dilated multi-scale
+contrastive attention network for sensor-based human activity recognition.
+*Applied Sciences, 16*(12), Article 6037.
+https://doi.org/10.3390/app16126037
+
+Yin, Y., Chen, Z., Hua, L., Xue, R., Weng, R., Zhang, C., Ding, Z., & Li,
+W. (2026). LightHARNet for smartphone sensor-based human activity
+recognition using lightweight depthwise attention convolution. *PLOS ONE,
+21*(11), Article e0358047. https://doi.org/10.1371/journal.pone.0358047

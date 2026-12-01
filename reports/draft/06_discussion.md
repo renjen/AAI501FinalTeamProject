@@ -16,6 +16,49 @@ selected features keeps 98% of the full model's macro F1 and trains about
 accelerometer alone keeps about 95% of the full score with all of its
 features, or about 92% with only 30.
 
+## Comparison With Published Results
+
+Table 3 places our results next to published results on the same dataset.
+Numbers from different papers are not a controlled comparison: they differ
+in inputs, model selection, and especially in how the data were split.
+Table 3 therefore lists the split for each study.
+
+**Table 3**
+
+*Published Results on the UCI HAR Dataset Compared With This Project*
+
+| Study | Model | Input | Data split | Reported result |
+|---|---|---|---|---|
+| Anguita et al. (2013) | RBF SVM | 561 features | Released 70/30 split (2,947 test windows) | Accuracy 96% |
+| Kholifah et al. (2026) | L1 (LASSO) multinomial logistic regression, about 170 features | 561 features | 30 repeated splits, 21 training and 9 test people | Accuracy 0.951, macro F1 0.951 |
+| Yin et al. (2026), LightHARNet | Lightweight CNN with attention | Raw signals | Official person-based split | Accuracy 95.35%, macro F1 95.42% |
+| Wu et al. (2026), DMSCNet | Multi-scale CNN with attention | Raw signals | Official person-based split | Macro F1 97.65% |
+| Kang et al. (2024) | Residual network with attention | Raw signals | Random 70/30 split of windows | Accuracy 96.72% |
+| **This project** | Tuned linear SVM | 561 features | Official person-based split | Accuracy 96.2%, macro F1 0.963 |
+| **This project** | Linear SVM, 50 L1-selected features | 50 features | Official person-based split | Macro F1 0.942 |
+| **This project** | Small 1D CNN | Raw signals | Official person-based split | Macro F1 0.902 |
+
+Four points stand out. First, our tuned linear SVM matches the original
+benchmark of Anguita et al. (2013), who also used an SVM (with a more
+complex kernel) and also found sitting to be the weakest class, with a
+recall of 88%. Second, Kholifah et al. (2026) independently found that L1
+regularization selects useful features on this dataset, reaching a macro
+F1 of 0.951 with about 170 features. Our results suggest that far fewer
+are enough: 50 features reached 0.942. Third, purpose-built deep networks
+on the raw signals, evaluated on the same person-based split, reach 0.954
+(LightHARNet) and 0.977 (DMSCNet). DMSCNet exceeds our best model by about
+1.4 points, and both far exceed our small, untuned CNN. The gap between our
+CNN and the engineered features is therefore a limit of our architecture,
+not of raw signals in general. Fourth, Kang et al. (2024) split windows at
+random and note that this lets windows from the same person appear in both
+the training and test sets. Our leakage experiment showed that, for the
+same model, such a split adds about 5 points of macro F1, so results
+obtained this way cannot be compared directly with person-based results.
+
+In short, our contribution is not a new best score. It is a controlled
+comparison, on a single person-based protocol, of what accuracy costs in
+features, sensors, and evaluation assumptions.
+
 ## Critique of the Algorithms
 
 - **Linear SVM and logistic regression** performed best and were the

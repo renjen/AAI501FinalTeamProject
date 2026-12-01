@@ -24,8 +24,9 @@ reliable for people it was not trained on. Using the UCI Human Activity
 Recognition Using Smartphones dataset (10,299 windows, 30 people, six
 activities, 561 engineered features), we studied three questions. First,
 which classifiers work best? After tuning, a linear support vector machine
-(SVM) reached a macro F1 of 0.963 on nine unseen test people, and most of
-its errors were confusions between sitting and standing. Second, how few
+(SVM) reached a macro F1 of 0.963 (accuracy 96.2%) on nine unseen test
+people, matching the dataset's original benchmark, and most of its errors
+were confusions between sitting and standing. Second, how few
 features and sensors are needed? Fifty features chosen with L1-regularized
 logistic regression kept 98% of the full model's macro F1 (0.942) and
 trained about 28 times faster. The accelerometer alone reached 0.912, while

@@ -15,8 +15,11 @@ can learn features directly from the raw signals. Wang et al. (2019) survey
 these methods, and Hammerla et al. (2016) compare convolutional and
 recurrent networks on several wearable datasets. Ignatov (2018) applied a
 one-dimensional CNN to accelerometer data, including this dataset, and
-combined the learned features with a small set of statistical features. We
-test the simplest version of this idea: a small CNN on the raw signals,
+combined the learned features with a small set of statistical features.
+More recent networks designed for this dataset add attention mechanisms,
+either to keep the model small enough for a phone (Yin et al., 2026) or to
+capture patterns at several time scales (Wu et al., 2026). We test the
+simplest version of this idea: a small CNN on the raw signals,
 compared directly with a linear model on the engineered features.
 
 **Feature selection.** Guyon and Elisseeff (2003) distinguish *filter*
@@ -30,7 +33,9 @@ Guyon et al. (2002), is a wrapper. Guyon and Elisseeff (2003) also warn that
 selecting features on the full dataset before cross-validation leaks
 information and overstates accuracy, which is why we repeat selection inside
 each fold. PCA (Jolliffe & Cadima, 2016) is the usual alternative that
-compresses features rather than selecting them.
+compresses features rather than selecting them. On this dataset, Kholifah
+et al. (2026) used L1-regularized logistic regression to select
+interpretable feature subsets, evaluating on repeated person-based splits.
 
 **Clustering and its evaluation.** We use k-means, Gaussian mixture models,
 and agglomerative clustering with Ward's (1963) linkage. Silhouette scores
@@ -44,4 +49,5 @@ when the model is used. In sensor data, a common form is putting windows
 from the same person in both the training and test sets. Saeb et al. (2017)
 show that this "record-wise" splitting can greatly overstate the accuracy of
 models that must work for new people, and recommend "subject-wise"
-splitting. We measure this effect directly on our dataset.
+splitting. Published results on our dataset use both kinds of split; for
+example, Kang et al. (2024) split windows at random. We measure this effect directly on our dataset.
