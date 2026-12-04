@@ -266,7 +266,8 @@ predicted, a gap within the person-to-person spread seen in CV.
 | 1D CNN, raw signals (9 channels) | — | 0.902 | 93.7% | — |
 | 1D CNN, raw accelerometer (6 channels) | — | 0.903 | 93.8% | — |
 
-*Note.* Feature rows use the tuned linear SVM. CNN rows are the mean of
+*Note.* Feature rows use the tuned linear SVM; training times come from a
+separate run from Table 1, so they differ slightly. CNN rows are the mean of
 three seeds (standard deviation 0.004 for nine channels).
 
 ## Research Question 3: Structure Without Labels and New People
@@ -334,8 +335,8 @@ selection, and especially in how the data were split.
 |---|---|---|---|
 | Anguita et al. (2013) | RBF SVM, 561 features | Official (by person) | Accuracy 96% |
 | Kholifah et al. (2026) | L1 logistic regression, about 170 features | 30 repeated splits by person | Macro F1 0.951 |
-| Yin et al. (2026) | Lightweight CNN with attention, raw signals | Official | Macro F1 95.42% |
-| Wu et al. (2026) | Multi-scale CNN with attention, raw signals | Official | Macro F1 97.65% |
+| Yin et al. (2026) | Lightweight CNN with attention, raw signals | Official | Macro F1 0.954 |
+| Wu et al. (2026) | Multi-scale CNN with attention, raw signals | Official | Macro F1 0.977 |
 | Kang et al. (2024) | Residual network with attention, raw signals | Random 70/30 by window | Accuracy 96.72% |
 | This project | Linear SVM, 561 features | Official | Macro F1 0.963 |
 | This project | Linear SVM, 50 L1 features | Official | Macro F1 0.942 |
@@ -515,42 +516,48 @@ recognition using lightweight depthwise attention convolution. *PLOS ONE,
 
 # Appendix A: Team Member Contributions
 
-**Renee Jenette Dhanaraj**
+**Person 1 (Person A): Renee Jenette Dhanaraj, Project Lead**
 
-- Set up the GitHub repository, the shared data loader
-  (`src/har_data.py`), the shared evaluation helpers (`src/evaluation.py`),
-  the project plan, and the README.
-- Classifier comparison (Research Question 1): exploratory data analysis,
-  baseline comparison of eight classifiers, hyperparameter tuning, final test
-  comparison, and the sitting versus standing error analysis
+- Project setup: created the GitHub repository, the shared data loader and
+  evaluation helpers used by every experiment (`src/`), the project plan,
+  and the README.
+- Classifier comparison (Research Question 1): compared eight classifiers,
+  tuned the top four, and selected the linear SVM (test accuracy 96.2%, macro
+  F1 0.963); traced 68% of its errors to sitting versus standing
   (`notebooks/A_classifiers.ipynb`).
-- Feature selection and sensor comparison (Research Question 2,
-  `notebooks/B_feature_selection.ipynb`). [CONFIRM: this section was
-  assigned to another member in the proposal.]
-- Completed the clustering and generalization notebook (run-order fixes,
-  saved outputs, the multi-seed leakage experiment) and implemented the CNN
-  (`notebooks/C_cnn_raw_signals.ipynb`). [CONFIRM]
-- Reviewed and merged pull requests; [CONFIRM: report and presentation
-  sections].
+- Co-implemented the feature-selection notebook with Person 2
+  (`notebooks/B_feature_selection.ipynb`).
+- Completed the clustering and generalization notebook with the multi-seed
+  leakage experiment, and implemented the CNN on raw signals
+  (`notebooks/C_cnn_raw_signals.ipynb`).
+- Wrote the report and the presentation plan, presented slides 1–10, and
+  reviewed and merged the team's pull requests.
 
-**Lilian Kim**
+**Person 2 (Person B): Alejandro Agustin**
 
-- Clustering (Research Question 3): k-means, Gaussian mixture, and
-  agglomerative clustering, elbow and silhouette analysis, adjusted Rand
-  index comparison, and cluster interpretation.
-- Generalization to new people: accuracy for each test person and
+- Feature selection (Research Question 2): compared random forest, mutual
+  information, and L1 logistic regression rankings, with selection repeated
+  inside each person-grouped fold; 50 L1 features reached a test macro F1 of
+  0.942 (98% of the full score, about 28 times faster to train).
+- Compared recursive feature elimination and PCA with the rankings, and
+  accelerometer-only (0.912) vs. gyroscope-only (0.831) features.
+- Created the graphs and tables showing the trade-off between fewer
+  features, fewer sensors, and performance.
+- Explored the raw sensor signals and proposed the initial 1D CNN
+  architecture (`notebooks/B_deep_learning_week1.ipynb`).
+
+**Person 3 (Person C): Lilian Kim**
+
+- Performed unsupervised clustering using k-means, Gaussian mixture models,
+  and agglomerative clustering, evaluated with silhouette scores and the
+  adjusted Rand index.
+- Applied PCA to reduce the 561 features to 102 components while retaining
+  95.08% of the variance.
+- Generalization to new people: evaluated accuracy for each test person and
   leave-one-person-out cross-validation.
-- First version of the leakage experiment (random split vs. person-based
-  split), on the `person-c` branch.
-- [CONFIRM: report and presentation sections.]
-
-**Alejandro Agustin**
-
-- [CONFIRM: The week 1 deep learning notebook
-  (`notebooks/B_deep_learning_week1.ipynb`) was committed by the GitHub
-  account Hando19. It explores the raw signals and proposes the CNN
-  architecture that was later implemented.]
-- [CONFIRM: other contributions, report and presentation sections.]
+- Conducted the first version of the leakage experiment (random split vs.
+  person-based split) on the `person-c` branch, reaching 98.28% accuracy with
+  a single random split.
 
 **All members**
 

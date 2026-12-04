@@ -93,15 +93,15 @@ All scores are macro F1 on the 9 test people unless stated otherwise.
 | `notebooks/` | One notebook per team member (`A_`, `B_`, `C_`) |
 | `results/` | Saved metrics as CSV |
 | `figures/` | Plots used in the report and slides |
-| `reports/` | Proposal, final paper, slides |
+| `reports/` | Proposal and final report (`final_report.pdf`). The report sections are in `reports/final/`; rebuild the PDF with `python reports/build_report.py` (needs `pip install markdown` and Google Chrome) |
 
 ## Team
 
 | Member | Area |
 |---|---|
-| Person A | Classifier comparison, tuning, error analysis |
-| Person B | Feature selection, sensor comparison |
-| Person C | Clustering, generalization to new people, CNN |
+| Person 1 (A): Renee Jenette Dhanaraj, project lead | Classifier comparison, tuning, error analysis |
+| Person 2 (B): Alejandro Agustin | Feature selection, sensor comparison |
+| Person 3 (C): Lilian Kim | Clustering, generalization to new people |
 
 ## Citation
 

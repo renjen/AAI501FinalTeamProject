@@ -44,6 +44,8 @@ CSS = """
 @page {
   size: letter;
   margin: 1in;
+  @top-left { content: "LOW-COST HUMAN ACTIVITY RECOGNITION";
+              font: 12pt "Times New Roman"; }
   @top-right { content: counter(page); font: 12pt "Times New Roman"; }
 }
 body { font: 12pt/2 "Times New Roman", Times, serif; color: #000; }
@@ -59,6 +61,7 @@ li p { text-indent: 0; }
 .title-page p { text-indent: 0; }
 .title-page h1 { margin-bottom: 1em; }
 .abstract p, .appendix p { text-indent: 0; }
+.appendix p { break-after: avoid; }
 .abstract h2 { text-align: center; }
 .no-indent, .caption p { text-indent: 0; }
 .caption { break-after: avoid; }

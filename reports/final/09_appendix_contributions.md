@@ -1,46 +1,47 @@
 # Appendix A: Team Member Contributions
 
-<!-- TEAM: this appendix must describe what each person actually did.
-The draft below is based on the proposal and the GitHub commit history.
-Correct anything that is wrong before submitting. Items marked [CONFIRM]
-need the team's agreement. -->
+**Person 1 (Person A): Renee Jenette Dhanaraj, Project Lead**
 
-**Renee Jenette Dhanaraj**
-
-- Set up the GitHub repository, the shared data loader
-  (`src/har_data.py`), the shared evaluation helpers (`src/evaluation.py`),
-  the project plan, and the README.
-- Classifier comparison (Research Question 1): exploratory data analysis,
-  baseline comparison of eight classifiers, hyperparameter tuning, final test
-  comparison, and the sitting versus standing error analysis
+- Project setup: created the GitHub repository, the shared data loader and
+  evaluation helpers used by every experiment (`src/`), the project plan,
+  and the README.
+- Classifier comparison (Research Question 1): compared eight classifiers,
+  tuned the top four, and selected the linear SVM (test accuracy 96.2%, macro
+  F1 0.963); traced 68% of its errors to sitting versus standing
   (`notebooks/A_classifiers.ipynb`).
-- Feature selection and sensor comparison (Research Question 2,
-  `notebooks/B_feature_selection.ipynb`). [CONFIRM: this section was
-  assigned to another member in the proposal.]
-- Completed the clustering and generalization notebook (run-order fixes,
-  saved outputs, the multi-seed leakage experiment) and implemented the CNN
-  (`notebooks/C_cnn_raw_signals.ipynb`). [CONFIRM]
-- Reviewed and merged pull requests; [CONFIRM: report and presentation
-  sections].
+- Co-implemented the feature-selection notebook with Person 2
+  (`notebooks/B_feature_selection.ipynb`).
+- Completed the clustering and generalization notebook with the multi-seed
+  leakage experiment, and implemented the CNN on raw signals
+  (`notebooks/C_cnn_raw_signals.ipynb`).
+- Wrote the report and the presentation plan, presented slides 1–10, and
+  reviewed and merged the team's pull requests.
 
-**Lilian Kim**
+**Person 2 (Person B): Alejandro Agustin**
 
-- Clustering (Research Question 3): k-means, Gaussian mixture, and
-  agglomerative clustering, elbow and silhouette analysis, adjusted Rand
-  index comparison, and cluster interpretation.
-- Generalization to new people: accuracy for each test person and
+- Feature selection (Research Question 2): compared random forest, mutual
+  information, and L1 logistic regression rankings, with selection repeated
+  inside each person-grouped fold; 50 L1 features reached a test macro F1 of
+  0.942 (98% of the full score, about 28 times faster to train).
+- Compared recursive feature elimination and PCA with the rankings, and
+  accelerometer-only (0.912) vs. gyroscope-only (0.831) features.
+- Created the graphs and tables showing the trade-off between fewer
+  features, fewer sensors, and performance.
+- Explored the raw sensor signals and proposed the initial 1D CNN
+  architecture (`notebooks/B_deep_learning_week1.ipynb`).
+
+**Person 3 (Person C): Lilian Kim**
+
+- Performed unsupervised clustering using k-means, Gaussian mixture models,
+  and agglomerative clustering, evaluated with silhouette scores and the
+  adjusted Rand index.
+- Applied PCA to reduce the 561 features to 102 components while retaining
+  95.08% of the variance.
+- Generalization to new people: evaluated accuracy for each test person and
   leave-one-person-out cross-validation.
-- First version of the leakage experiment (random split vs. person-based
-  split), on the `person-c` branch.
-- [CONFIRM: report and presentation sections.]
-
-**Alejandro Agustin**
-
-- [CONFIRM: The week 1 deep learning notebook
-  (`notebooks/B_deep_learning_week1.ipynb`) was committed by the GitHub
-  account Hando19. It explores the raw signals and proposes the CNN
-  architecture that was later implemented.]
-- [CONFIRM: other contributions, report and presentation sections.]
+- Conducted the first version of the leakage experiment (random split vs.
+  person-based split) on the `person-c` branch, reaching 98.28% accuracy with
+  a single random split.
 
 **All members**
 

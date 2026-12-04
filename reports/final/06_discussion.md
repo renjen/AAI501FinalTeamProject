@@ -22,8 +22,8 @@ selection, and especially in how the data were split.
 |---|---|---|---|
 | Anguita et al. (2013) | RBF SVM, 561 features | Official (by person) | Accuracy 96% |
 | Kholifah et al. (2026) | L1 logistic regression, about 170 features | 30 repeated splits by person | Macro F1 0.951 |
-| Yin et al. (2026) | Lightweight CNN with attention, raw signals | Official | Macro F1 95.42% |
-| Wu et al. (2026) | Multi-scale CNN with attention, raw signals | Official | Macro F1 97.65% |
+| Yin et al. (2026) | Lightweight CNN with attention, raw signals | Official | Macro F1 0.954 |
+| Wu et al. (2026) | Multi-scale CNN with attention, raw signals | Official | Macro F1 0.977 |
 | Kang et al. (2024) | Residual network with attention, raw signals | Random 70/30 by window | Accuracy 96.72% |
 | This project | Linear SVM, 561 features | Official | Macro F1 0.963 |
 | This project | Linear SVM, 50 L1 features | Official | Macro F1 0.942 |

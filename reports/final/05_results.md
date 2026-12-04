@@ -92,7 +92,8 @@ predicted, a gap within the person-to-person spread seen in CV.
 | 1D CNN, raw signals (9 channels) | — | 0.902 | 93.7% | — |
 | 1D CNN, raw accelerometer (6 channels) | — | 0.903 | 93.8% | — |
 
-*Note.* Feature rows use the tuned linear SVM. CNN rows are the mean of
+*Note.* Feature rows use the tuned linear SVM; training times come from a
+separate run from Table 1, so they differ slightly. CNN rows are the mean of
 three seeds (standard deviation 0.004 for nine channels).
 
 ## Research Question 3: Structure Without Labels and New People
