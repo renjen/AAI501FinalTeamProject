@@ -5,6 +5,9 @@ We compare classifiers, feature selection, sensor subsets, clustering, and a
 1D CNN on the UCI Human Activity Recognition dataset. See
 [PROJECT_PLAN.md](PROJECT_PLAN.md) for the research questions and task split.
 
+- **Presentation video:** [Watch on Google Drive](https://drive.google.com/file/d/1WjywqlvLHp5oG9VvYjBYb37hOjU7aHW5/view?usp=sharing)
+- **Final report:** [reports/final_report.pdf](reports/final_report.pdf)
+
 ## Setup
 
 ```bash
